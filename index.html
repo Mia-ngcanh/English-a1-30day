@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#244c3b">
+<title>English A0 → A1 | Kế hoạch 30 ngày</title>
+<style>
+:root{--green:#244c3b;--mint:#eaf3ed;--cream:#faf9f5;--ink:#202923;--muted:#66736b;--line:#dce5de;--white:#fff;--gold:#e6b85c}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--green);color:white;padding:32px 20px 28px}.wrap{max-width:1100px;margin:auto;padding:0 18px}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:0 0 10px}header p{max-width:720px;margin:0;color:#e2eee5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.stat{background:#ffffff16;border:1px solid #ffffff2b;border-radius:14px;padding:12px}.stat b{display:block;font-size:22px}.stat span{font-size:13px;color:#e2eee5}
+main{padding:24px 0 50px}.progressbox,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:0 3px 12px #1d38200a}
+.progressline{height:10px;background:#e8eee9;border-radius:99px;overflow:hidden;margin:10px 0}.progressline div{height:100%;width:0;background:var(--green);transition:width .2s}
+.layout{display:grid;grid-template-columns:310px 1fr;gap:18px;align-items:start}.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.daybtn{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 4px;text-align:center;cursor:pointer;color:var(--ink)}.daybtn small{display:block;color:var(--muted);font-size:11px}.daybtn.active{background:var(--green);color:white;border-color:var(--green)}.daybtn.done{border-color:#6e9b7c;background:var(--mint)}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:18px 0 7px;color:var(--green)}.tag{display:inline-block;background:var(--mint);color:var(--green);padding:3px 9px;border-radius:99px;font-size:12px;font-weight:650;margin:0 5px 6px 0}
+.muted{color:var(--muted)}.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #edf1ed}.task:last-child{border:0}.task input{margin-top:5px;accent-color:var(--green);width:17px;height:17px}
+.task.done span{text-decoration:line-through;color:var(--muted)}.vocab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.word{background:#f6f8f5;border-radius:9px;padding:9px 11px}.word b{display:block}.word small{color:var(--muted)}
+button,.btn{font:inherit;border:1px solid var(--line);border-radius:10px;background:white;padding:9px 13px;cursor:pointer;color:var(--ink)}button.primary{background:var(--green);color:white;border-color:var(--green)}button:hover{filter:brightness(.97)}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.notice{background:#fff8e8;border:1px solid #f0dfb9;border-radius:12px;padding:12px 14px;font-size:14px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.days{grid-template-columns:repeat(6,1fr)}.stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:18px}.vocab{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>English A0 → A1</h1>
+<p>Kế hoạch tự học 30 ngày, bắt đầu vào thứ Năm: xây nền tảng phát âm, từ vựng, ngữ pháp và giao tiếp cơ bản; cuối lộ trình bắt đầu tiếp cận A2.</p>
+<div class="stats">
+<div class="stat"><b>140 giờ</b><span>Tổng thời lượng mục tiêu</span></div>
+<div class="stat"><b>30 ngày</b><span>Học theo từng ngày</span></div>
+<div class="stat"><b>500–700</b><span>Từ vựng mục tiêu tham khảo</span></div>
+</div></div></header>
+<main class="wrap">
+<div class="progressbox">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>Tiến độ học tập</strong><strong id="progressText">0/30 ngày hoàn thành</strong></div>
+<div class="progressline"><div id="progressBar"></div></div>
+<div class="muted" id="taskText">0 nhiệm vụ đã hoàn thành</div>
+</div>
+<div class="layout">
+<aside class="panel">
+<h2>Lịch 30 ngày</h2>
+<p class="muted" style="font-size:13px;margin-top:-6px">Chọn một ngày để xem bài học và đánh dấu nhiệm vụ.</p>
+<div class="days" id="days"></div>
+<div class="actions"><button id="reset">Đặt lại tiến độ</button></div>
+</aside>
+<section class="panel" id="lesson">
+<div class="muted">Chọn một ngày ở bên trái</div>
+</section>
+</div>
+<div class="notice"><b>Lưu ý về cách tính giờ:</b> Lịch mẫu giả định ngày 1 là thứ Hai, có 4 Chủ nhật (ngày 7, 14, 21, 28). Mỗi Chủ nhật học 11 giờ; 26 ngày còn lại học khoảng 3 giờ 41 phút 32 giây/ngày để tổng cộng đúng 140 giờ. Nếu lịch thực tế của bạn có 5 Chủ nhật, cần điều chỉnh lại thời lượng.</div>
+</main>
+<footer>Dữ liệu tiến độ được lưu trên trình duyệt của thiết bị bạn đang dùng (local storage).</footer>
+<script>
+const lessons = [
+["Làm quen tiếng Anh & bảng chữ cái","Phát âm chữ cái; âm /iː/ và /ɪ/; đại từ nhân xưng","alphabet, hello, goodbye, name, country, student, teacher, friend","Nghe bảng chữ cái 3 lần; đánh vần tên; ghi âm giới thiệu 5 câu.",["I am ...","My name is ...","I am from Vietnam."],"Phát âm và chào hỏi"],
+["Chào hỏi và giới thiệu","Động từ to be: am/is/are; câu khẳng định và phủ định","hello, hi, good morning, nice, meet, fine, well, tired, happy, sad","Tập hội thoại gặp người mới; viết 5 câu giới thiệu bản thân.",["How are you?","Nice to meet you.","I am a student."],"Giao tiếp xã giao"],
+["Thông tin cá nhân","To be: câu hỏi Yes/No; What/Where/Who","age, address, phone, email, city, live, work, study, speak, language","Trả lời 10 câu hỏi cá nhân; luyện hỏi đáp theo cặp.",["Where are you from?","How old are you?","I live in Vietnam."],"Hỏi đáp cá nhân"],
+["Số đếm, nghề nghiệp","Mạo từ a/an; danh từ nghề nghiệp số ít","one–twenty, doctor, nurse, engineer, teacher, driver, office, job, company","Đọc số điện thoại; nói nghề nghiệp của 5 người.",["I am an engineer.","She is a teacher.","What is your job?"],"Số và nghề nghiệp"],
+["Đồ vật và lớp học","Danh từ số ít/số nhiều; this/that/these/those","book, pen, bag, table, chair, phone, computer, key, door, window","Gọi tên 20 đồ vật; viết 8 câu dùng this/that.",["This is a book.","These are my keys.","That is not my bag."],"Đồ vật quanh ta"],
+["Gia đình và sở hữu","Tính từ sở hữu my/your/his/her/our/their; sở hữu 's","mother, father, sister, brother, parents, husband, wife, child, family, cousin","Vẽ sơ đồ gia đình; nói 8 câu về gia đình.",["This is my mother.","Her name is Lan.","I have two brothers."],"Gia đình"],
+["Ôn tập tuần 1","Ôn to be, a/an, số nhiều, đại từ và sở hữu","Ôn từ ngày 1–6; bổ sung numbers 20–100","Chủ nhật: 2h từ vựng + 2h ngữ pháp + 2h nghe + 2h nói + 2h đọc/viết + 1h kiểm tra.",["Introduce yourself for 1 minute.","Spell your name and email.","Describe your family."],"Kiểm tra tuần 1"],
+["Thói quen hằng ngày","Present Simple với I/you/we/they","wake up, get up, have breakfast, go, come, start, finish, sleep, usually, sometimes","Viết lịch sinh hoạt; nói một ngày điển hình.",["I get up at 7.","I go to work by bus.","I usually study at night."],"Sinh hoạt hằng ngày"],
+["Present Simple ngôi thứ ba","He/she/it + động từ thêm -s/-es; phủ định don't/doesn't","work, study, watch, cook, read, play, go, do, have, teach","Mô tả lịch sinh hoạt của một người thân.",["She works in a bank.","He doesn't drink coffee.","Does she study English?"],"Mô tả người khác"],
+["Câu hỏi về thói quen","Do/Does; câu hỏi Wh- với Present Simple","what, where, when, why, how, every day, at weekends, before, after, early","Tạo và trả lời 12 câu hỏi về thói quen.",["What time do you get up?","Where does he work?","How do you go to school?"],"Đặt câu hỏi"],
+["Sở thích và thời gian rảnh","Like/love/hate + danh từ hoặc V-ing; trạng từ tần suất","music, movie, sport, dance, swim, sing, travel, read, often, never","Nói 1–2 phút về sở thích; viết đoạn 60 từ.",["I like listening to music.","I sometimes play football.","What do you do in your free time?"],"Sở thích"],
+["Gia đình và miêu tả người","Have/has; tính từ cơ bản; tính từ đứng trước danh từ","tall, short, kind, friendly, funny, young, old, beautiful, hair, eyes","Miêu tả một người trong 8–10 câu.",["My sister has long hair.","She is kind and friendly.","He is quite tall."],"Miêu tả người"],
+["Nhà cửa và vị trí đồ vật","There is/There are; giới từ in/on/under/next to/between","house, apartment, bedroom, kitchen, bathroom, living room, bed, sofa, behind, in front of","Vẽ sơ đồ phòng; mô tả vị trí 10 đồ vật.",["There is a table in the kitchen.","The bag is under the chair.","There are two bedrooms."],"Nhà cửa"],
+["Ôn tập tuần 2","Ôn Present Simple, câu hỏi, sở thích, gia đình, nhà cửa","Ôn từ ngày 8–13; thêm hoạt động và tính từ","Chủ nhật: 2h từ vựng + 2h ngữ pháp + 2h nghe + 2h nói + 2h đọc/viết + 1h kiểm tra.",["Talk about your daily routine.","Describe your home and family.","Ask and answer 10 questions."],"Kiểm tra tuần 2"],
+["Đồ ăn và thức uống","Danh từ đếm được/không đếm được; some/any","food, rice, bread, meat, fish, chicken, vegetables, fruit, water, milk","Phân loại danh từ; nói về món ăn yêu thích.",["I like rice and chicken.","There is some milk.","Are there any apples?"],"Đồ ăn"],
+["Gọi món ở nhà hàng","Would like; câu yêu cầu lịch sự","menu, order, bill, table, waiter, delicious, hungry, thirsty, breakfast, dinner","Đóng vai khách và nhân viên; luyện gọi món 3 lần.",["I'd like a chicken sandwich.","Can I have some water?","Could I have the bill, please?"],"Nhà hàng"],
+["Mua sắm và giá cả","How much/how many; this/that; số tiền","shop, market, price, cheap, expensive, size, color, cash, card, change","Hỏi giá 10 món; đóng vai mua quần áo.",["How much is this?","How much are these shoes?","Can I pay by card?"],"Mua sắm"],
+["Địa điểm trong thành phố","There is/are; giới từ chỉ nơi chốn","bank, hospital, station, supermarket, pharmacy, school, museum, park, street, corner","Mô tả khu phố; hỏi đường trên bản đồ.",["Where is the station?","It is next to the bank.","Go straight and turn left."],"Địa điểm và chỉ đường"],
+["Khả năng và yêu cầu","Can/can't; Can you...?","swim, drive, cook, dance, sing, help, open, close, repeat, understand","Nói 10 điều có thể/không thể làm; luyện nhờ giúp đỡ.",["I can speak a little English.","Can you help me?","Could you repeat that, please?"],"Khả năng và nhờ giúp"],
+["Việc đang diễn ra","Present Continuous: am/is/are + V-ing","now, today, right now, waiting, studying, working, eating, talking, raining, wearing","Mô tả 5 bức tranh; phân biệt thói quen và việc đang diễn ra.",["I am studying English now.","She is cooking dinner.","They aren't watching TV."],"Hiện tại tiếp diễn"],
+["Ôn tập tuần 3","Ôn đồ ăn, mua sắm, địa điểm, can/can't và hiện tại tiếp diễn","Ôn từ ngày 15–20; luyện số tiền và chỉ đường","Chủ nhật: 2h từ vựng + 2h ngữ pháp + 2h nghe + 2h nói + 2h đọc/viết + 1h kiểm tra.",["Order a meal in English.","Ask for and give directions.","Describe what people are doing."],"Kiểm tra tuần 3"],
+["Quá khứ của to be","Was/were; câu khẳng định, phủ định, câu hỏi","yesterday, last night, last week, ago, born, at home, busy, sick, happy, tired","Nói về ngày hôm qua; viết 8 câu với was/were.",["I was at home yesterday.","They were very happy.","Were you busy last night?"],"Quá khứ cơ bản"],
+["Quá khứ đơn – động từ thường","Past Simple động từ có quy tắc; did/didn't","visited, watched, played, studied, worked, cleaned, cooked, walked, stayed, called","Viết nhật ký 70 từ về cuối tuần trước.",["I visited my friend.","We watched a movie.","I didn't go out."],"Kể chuyện quá khứ"],
+["Quá khứ đơn – động từ bất quy tắc","Các động từ thông dụng: go/went, have/had, eat/ate, see/saw","went, had, ate, saw, bought, took, came, made, got, met","Học 15 động từ bất quy tắc; kể 5 việc đã làm.",["I went to the supermarket.","She had breakfast at 8.","Did you see the film?"],"Động từ bất quy tắc"],
+["Du lịch và phương tiện","Ôn câu hỏi; giới từ at/in/on; cấu trúc hỏi thông tin","airport, passport, ticket, luggage, hotel, booking, bus, train, plane, platform","Đóng vai check-in khách sạn và hỏi thông tin chuyến đi.",["I have a reservation.","Where is platform two?","What time does the bus leave?"],"Du lịch"],
+["Kế hoạch tương lai","Be going to + động từ; câu hỏi và phủ định","tomorrow, next week, plan, visit, learn, meet, stay, leave, arrive, weekend","Nói kế hoạch tuần tới; viết đoạn 70–80 từ.",["I'm going to study tonight.","We are going to visit Warsaw.","What are you going to do?"],"Dự định"],
+["So sánh và sức khỏe","So sánh hơn tính từ ngắn; should/shouldn't ở mức cơ bản","bigger, smaller, cheaper, better, worse, headache, fever, cough, medicine, rest","So sánh 5 cặp đồ vật; đóng vai mô tả triệu chứng.",["This bag is cheaper.","You should drink water.","I have a headache."],"So sánh và sức khỏe"],
+["Viết tin nhắn/email đơn giản","Ôn hiện tại, quá khứ, tương lai; and/but/because","dear, hello, regards, because, but, and, invite, reply, available, information","Viết email 80–100 từ: giới thiệu bản thân hoặc hỏi thông tin khóa học.",["I am writing to ask about...","I would like to know...","Thank you for your help."],"Viết email"],
+["Luyện nghe – nói tích hợp","Ôn câu hỏi, nối ý bằng and/but/because; phát âm đuôi -s/-ed","Ôn 500–700 từ đã học; từ nối: first, then, after that, finally","Nghe hội thoại A1; shadowing 15 phút; nói 3 phút về bản thân, gia đình, công việc và kế hoạch.",["First, I... Then, I...","In my free time, I...","Next year, I'm going to..."],"Tích hợp 4 kỹ năng"],
+["Kiểm tra cuối khóa và kế hoạch tiếp theo","Ôn toàn bộ cấu trúc; nhận diện điểm cần củng cố để học A2","Ôn toàn bộ từ vựng; chọn 50 từ còn yếu để học lại","Làm bài kiểm tra: từ vựng, ngữ pháp, nghe, đọc, viết; ghi âm nói 3–5 phút; lập kế hoạch học tiếp.",["Introduce yourself for 3 minutes.","Write 80–100 words.","Understand a short A1 conversation."],"Đánh giá cuối khóa"]
+];
+const tasksFor = (i)=> {
+ const sunday=[3,10,17,24].includes(i);
+ if(sunday) return ["Ôn và kiểm tra từ vựng trong tuần (2 giờ)","Học và làm bài ngữ pháp trọng tâm (2 giờ)","Nghe chủ động + nghe lặp lại (2 giờ)","Luyện nói, đóng vai và ghi âm (2 giờ)","Đọc bài ngắn + viết đoạn văn (2 giờ)","Kiểm tra tuần, sửa lỗi và ghi chú (1 giờ)"];
+ return ["Từ vựng: học 15–25 từ, phát âm và đặt câu (45 phút)","Ngữ pháp: học cấu trúc và làm bài tập (55 phút)","Nghe: nghe 2–3 lượt, chép từ khóa (40 phút)","Nói: shadowing và tự nói/đóng vai (40 phút)","Đọc: bài ngắn A1, gạch từ mới (20 phút)","Viết: 5–10 câu hoặc đoạn ngắn, tự sửa (21 phút 32 giây)"];
+};
+let selected=0;
+const state=JSON.parse(localStorage.getItem("englishA1Progress")||'{"tasks":{},"notes":{}}');
+function save(){localStorage.setItem("englishA1Progress",JSON.stringify(state));renderProgress();renderDays();}
+function completed(i){return (state.tasks[i]||[]).length===tasksFor(i).length;}
+const weekdays=["Thứ Năm","Thứ Sáu","Thứ Bảy","Chủ nhật","Thứ Hai","Thứ Ba","Thứ Tư"];
+function renderProgress(){
+ const done=lessons.filter((_,i)=>completed(i)).length;
+ const all=lessons.reduce((n,_,i)=>n+(state.tasks[i]||[]).length,0);
+ const total=lessons.reduce((n,_,i)=>n+tasksFor(i).length,0);
+ document.getElementById("progressText").textContent=done+"/30 ngày hoàn thành";
+ document.getElementById("progressBar").style.width=(done/30*100)+"%";
+ document.getElementById("taskText").textContent=all+"/"+total+" nhiệm vụ đã hoàn thành";
+}
+function renderDays(){
+ const el=document.getElementById("days");el.innerHTML="";
+ lessons.forEach((l,i)=>{const b=document.createElement("button");b.className="daybtn"+(i===selected?" active":"")+(completed(i)?" done":"");b.innerHTML="Ngày "+(i+1)+"<small>"+weekdays[i%7]+" · "+(completed(i)?"✓ Hoàn thành":([3,10,17,24].includes(i)?"11 giờ":"Học thường"))+"</small>";b.onclick=()=>{selected=i;renderDays();renderLesson();};el.appendChild(b);});
+}
+function renderLesson(){
+ const [title,grammar,words,practice,phrases,focus]=lessons[selected], tasks=tasksFor(selected), done=state.tasks[selected]||[];
+ const sunday=[3,10,17,24].includes(selected);
+ const el=document.getElementById("lesson");
+ el.innerHTML=`<span class="tag">Ngày ${selected+1}/30</span><span class="tag">${sunday?"Chủ nhật · 11 giờ":"Ngày thường · khoảng 3 giờ 41 phút"}</span><span class="tag">${focus}</span><h2>${title}</h2><p><b>Ngữ pháp trọng tâm:</b> ${grammar}</p><h3>Từ vựng trọng tâm</h3><div class="vocab">${words.split(", ").map(w=>`<div class="word"><b>${w}</b><small>Đọc to, ghi nghĩa tiếng Việt và tự đặt câu.</small></div>`).join("")}</div><h3>Mẫu câu cần luyện</h3><ul>${phrases.map(p=>`<li>${p}</li>`).join("")}</ul><h3>Bài luyện tập</h3><p>${practice}</p><h3>Checklist học tập</h3><div id="tasks">${tasks.map((t,j)=>`<label class="task ${done.includes(j)?"done":""}"><input type="checkbox" data-task="${j}" ${done.includes(j)?"checked":""}><span>${t}</span></label>`).join("")}</div><h3>Ghi chú / lỗi thường gặp</h3><textarea id="notes" placeholder="Ghi từ mới, lỗi phát âm, cấu trúc chưa nhớ...">${state.notes[selected]||""}</textarea><div class="actions"><button class="primary" id="saveNote">Lưu ghi chú</button><button id="prev" ${selected===0?"disabled":""}>← Ngày trước</button><button id="next" ${selected===29?"disabled":""}>Ngày tiếp theo →</button></div>`;
+ el.querySelectorAll("[data-task]").forEach(c=>c.addEventListener("change",e=>{let a=state.tasks[selected]||[];const j=Number(e.target.dataset.task);a=e.target.checked?[...a,j]:a.filter(x=>x!==j);state.tasks[selected]=a;save();renderLesson();}));
+ document.getElementById("saveNote").onclick=()=>{state.notes[selected]=document.getElementById("notes").value;save();alert("Đã lưu ghi chú trên thiết bị này.");};
+ document.getElementById("prev").onclick=()=>{selected--;renderDays();renderLesson();};
+ document.getElementById("next").onclick=()=>{selected++;renderDays();renderLesson();};
+}
+document.getElementById("reset").onclick=()=>{if(confirm("Bạn có chắc muốn xóa toàn bộ tiến độ và ghi chú?")){state.tasks={};state.notes={};save();renderLesson();}};
+renderDays();renderLesson();renderProgress();
+</script>
+</body></html>
